@@ -1,0 +1,22 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      VISION_DB: /data/vision.db
+    volumes:
+      - projects:/data
+    ports:
+      - "127.0.0.1:8000:8000"
+  browser:
+    build:
+      context: frontend
+    ports:
+      - "127.0.0.1:5173:5173"
+    environment:
+      VISION_BACKEND: http://api:8000
+    depends_on:
+      - api
+volumes:
+  projects:
