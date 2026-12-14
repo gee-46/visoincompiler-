@@ -1,0 +1,472 @@
+@import "tailwindcss";
+@import "@fontsource/archivo-black/latin-400.css";
+@import "@fontsource-variable/dm-sans/index.css";
+@import "@fontsource-variable/source-serif-4/index.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+:root {
+  --red: #bf3218;
+  --ink: #211713;
+  --paper: #f7f3e9;
+  --line: #a99c88;
+  --mono: "IBM Plex Mono", monospace;
+  --serif: "Source Serif 4 Variable", Georgia, serif;
+  --display: "Archivo Black", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "DM Sans Variable", sans-serif;
+  scroll-behavior: smooth;
+}
+button,
+select,
+summary,
+a {
+  cursor: pointer;
+}
+button:hover,
+summary:hover,
+nav a:hover {
+  color: var(--red);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.home {
+  padding: 0 5.6vw;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.home:before,
+.home:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.home:before {
+  background:
+    linear-gradient(
+      124deg,
+      #61461f1f 2%,
+      transparent 19%,
+      transparent 43%,
+      #71583213 44% 47%,
+      transparent 48% 68%,
+      #684d2721 69% 72%,
+      transparent 73%
+    ),
+    linear-gradient(32deg, transparent 58%, #755f3914 59% 67%, transparent 68%);
+  background-size: 100% 1040px;
+  filter: blur(13px);
+}
+.home:after {
+  opacity: 0.17;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.8' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.home > header,
+nav,
+.brand,
+.btn,
+.actions,
+.benefits,
+.hero small,
+figcaption,
+.tabs {
+  display: flex;
+  align-items: center;
+}
+.home > header {
+  height: 94px;
+  justify-content: space-between;
+  border-bottom: 1.5px solid;
+}
+.brand {
+  font: clamp(19px, 1.8vw, 32px) var(--display);
+  letter-spacing: -0.07em;
+  gap: 7px;
+}
+.brand svg,
+small,
+em,
+b,
+article > svg:first-child {
+  color: var(--red);
+}
+nav {
+  gap: 2.6vw;
+  font-size: 15px;
+  font-weight: 600;
+}
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  gap: 13px;
+  padding: 15px 24px;
+  line-height: 1.35;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: #fffaf0;
+  box-shadow: 3px 3px var(--ink);
+  font-weight: 700;
+  transition: transform 0.18s;
+}
+.btn:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 4px 5px var(--ink);
+}
+.btn svg,
+.benefits svg {
+  width: 20px;
+  height: 20px;
+}
+header .btn {
+  font-size: 14px;
+  padding: 12px 18px;
+}
+.red,
+.red:hover {
+  background: var(--red);
+  color: white;
+}
+.red:hover {
+  background: #992711;
+}
+.menu {
+  display: none;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 49% 51%;
+  align-items: center;
+  min-height: min(52vw, 850px);
+  padding: 6.4vw 0 6.8vw;
+}
+small,
+figcaption {
+  font: normal 12px var(--mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.rule {
+  display: inline-block;
+  width: 38px;
+  height: 2px;
+  background: currentColor;
+  margin-right: 12px;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.065em;
+  line-height: 1.01;
+}
+h1 {
+  font-size: 5.53vw;
+  margin: 2vw 0 1.8vw;
+  white-space: nowrap;
+}
+em {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-style: italic;
+  letter-spacing: -0.075em;
+}
+.home p {
+  font: 400 clamp(18px, 1.52vw, 26px)/1.48 var(--serif);
+  color: #51443b;
+  max-width: 24em;
+}
+.actions {
+  gap: 18px;
+  margin: 2.4vw 0 2vw;
+}
+.benefits {
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.benefits i {
+  height: 16px;
+  width: 1px;
+  background: var(--line);
+  margin: 0 9px;
+}
+.engine {
+  width: 106%;
+  margin-left: -2%;
+  position: relative;
+}
+.engine > svg {
+  width: 100%;
+}
+figcaption {
+  justify-content: center;
+  gap: 22px;
+  font-size: 11px;
+}
+figcaption button,
+.spread button {
+  border: 1px solid;
+  border-radius: 50%;
+  padding: 9px;
+}
+.home section,
+footer {
+  border-top: 1.5px solid;
+  padding: 5vw 0;
+}
+h2 {
+  font-size: clamp(40px, 4.2vw, 90px);
+  margin: 17px 0 38px;
+}
+.tabs {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tabs button,
+.viewtools > * {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+.active,
+button.active:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.spread {
+  display: grid;
+  grid-template-columns: 1fr 5% 1fr;
+  align-items: center;
+  position: relative;
+  margin: 24px 0;
+  background: #fffaf080;
+  border: 1px solid var(--line);
+  height: 32vw;
+  min-height: 320px;
+}
+.spread > svg:nth-child(2) {
+  color: var(--red);
+  width: 100%;
+  height: auto;
+}
+.spread button {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+}
+.viewer,
+.diagram,
+.drawing,
+.drawing > svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+  touch-action: none;
+}
+.spread {
+  grid-template-rows: 100%;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.steps > * {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  position: relative;
+}
+.steps .diagram {
+  height: 16vw;
+}
+.steps h3 {
+  font-size: 32px;
+  margin: 14px 0;
+}
+.steps p {
+  font-size: 18px;
+  min-height: 60px;
+  margin-bottom: 12px;
+}
+.steps a:hover .diagram {
+  transform: rotate(-4deg);
+}
+article > svg:first-child {
+  position: absolute;
+}
+details {
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+summary {
+  font-weight: 650;
+  font-size: 20px;
+}
+.home details p {
+  margin-top: 12px;
+  max-width: 48em;
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+footer div {
+  font: 8.25vw/1 var(--display);
+  letter-spacing: -0.085em;
+}
+footer > svg {
+  width: 26%;
+}
+footer nav {
+  width: 100%;
+  border-top: 1px solid;
+  margin: 20px 0;
+  padding-top: 20px;
+}
+footer foreignObject svg {
+  animation: spin 10s linear infinite;
+  color: var(--red);
+}
+@media (max-width: 1100px) {
+  .actions .btn {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  nav {
+    gap: 15px;
+    font-size: 13px;
+  }
+  .hero {
+    padding: 8vw 0;
+  }
+  .hero p {
+    max-width: 95%;
+  }
+  .benefits {
+    font-size: 11px;
+  }
+}
+@media (max-width: 920px) {
+  .menu {
+    display: block;
+  }
+  .home > header {
+    height: 74px;
+  }
+  .home header nav {
+    display: none;
+  }
+  .home header .open {
+    display: flex;
+    position: absolute;
+    top: 73px;
+    background: var(--paper);
+    width: 100%;
+    padding: 20px 0;
+    z-index: 5;
+    flex-wrap: wrap;
+  }
+  .home header .btn {
+    margin-left: auto;
+    margin-right: 18px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 54px 0 30px;
+  }
+  h1 {
+    font-size: 11.25vw;
+    margin: 24px 0;
+  }
+  .hero p {
+    max-width: 560px;
+  }
+  .actions {
+    margin: 28px 0 22px;
+  }
+  .engine {
+    width: 100%;
+    max-width: 620px;
+    margin: auto;
+  }
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .steps .diagram {
+    height: 28vw;
+  }
+  .home section {
+    padding: 54px 0;
+  }
+}
+@media (max-width: 580px) {
+  .home header .btn {
+    font-size: 11px;
+    padding: 9px 8px;
+    gap: 4px;
+    margin-right: 11px;
+  }
+  .home header .btn svg {
+    width: 14px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 3px;
+  }
+  .brand svg {
+    width: 24px;
+  }
+  .actions {
+    gap: 11px;
+  }
+  .actions .btn {
+    gap: 7px;
+    font-size: 12px;
+    padding: 12px 10px;
+  }
+  .benefits {
+    gap: 5px;
+    font-size: 10px;
+  }
+  .benefits i {
+    margin: 0 2px;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .steps .diagram {
+    height: 52vw;
+  }
+  .spread {
+    grid-template-columns: 100%;
+    grid-template-rows: 45% 8% 47%;
+    height: 540px;
+  }
+  .spread > svg:nth-child(2) {
+    height: 100%;
+    transform: rotate(90deg);
+  }
+  footer nav {
+    flex-wrap: wrap;
+  }
+  small {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
