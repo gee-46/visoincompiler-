@@ -1,0 +1,371 @@
+{
+  "$defs": {
+    "Part": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 12000000,
+          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "rod",
+            "ground",
+            "spring",
+            "damper",
+            "circle",
+            "block",
+            "anchor",
+            "joint",
+            "gear",
+            "wheel",
+            "pulley",
+            "piston",
+            "force",
+            "rope",
+            "bearing"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "x": {
+          "maximum": 4000,
+          "minimum": -4000,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 4000,
+          "minimum": -4000,
+          "title": "Y",
+          "type": "number"
+        },
+        "u": {
+          "default": 0,
+          "maximum": 4000,
+          "minimum": -4000,
+          "title": "U",
+          "type": "number"
+        },
+        "v": {
+          "default": 0,
+          "maximum": 4000,
+          "minimum": -4000,
+          "title": "V",
+          "type": "number"
+        },
+        "r": {
+          "default": 26,
+          "maximum": 600,
+          "minimum": 2,
+          "title": "R",
+          "type": "number"
+        },
+        "h": {
+          "default": 45,
+          "maximum": 1200,
+          "minimum": 2,
+          "title": "H",
+          "type": "number"
+        },
+        "depth": {
+          "default": 16,
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Depth",
+          "type": "number"
+        },
+        "name": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Name",
+          "type": "string"
+        },
+        "material": {
+          "default": "Enamel",
+          "enum": [
+            "Enamel",
+            "Steel",
+            "Brass",
+            "Aluminum",
+            "Copper",
+            "Rubber"
+          ],
+          "title": "Material",
+          "type": "string"
+        },
+        "mass": {
+          "default": 1,
+          "exclusiveMinimum": 0,
+          "maximum": 10000,
+          "title": "Mass",
+          "type": "number"
+        },
+        "density": {
+          "default": 7800,
+          "exclusiveMinimum": 0,
+          "maximum": 50000,
+          "title": "Density",
+          "type": "number"
+        },
+        "friction": {
+          "default": 0.35,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Friction",
+          "type": "number"
+        },
+        "bounce": {
+          "default": 0.2,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Bounce",
+          "type": "number"
+        },
+        "k": {
+          "default": 100,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "K",
+          "type": "number"
+        },
+        "damping": {
+          "default": 0.6,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Damping",
+          "type": "number"
+        },
+        "rest": {
+          "default": 180,
+          "maximum": 2000,
+          "minimum": 0,
+          "title": "Rest",
+          "type": "number"
+        },
+        "coils": {
+          "default": 10,
+          "maximum": 30,
+          "minimum": 2,
+          "title": "Coils",
+          "type": "integer"
+        },
+        "wire": {
+          "default": 3,
+          "maximum": 12,
+          "minimum": 0.5,
+          "title": "Wire",
+          "type": "number"
+        },
+        "teeth": {
+          "default": 20,
+          "maximum": 120,
+          "minimum": 12,
+          "title": "Teeth",
+          "type": "integer"
+        },
+        "module": {
+          "default": 6,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Module",
+          "type": "number"
+        },
+        "pressure": {
+          "default": 20,
+          "maximum": 30,
+          "minimum": 14,
+          "title": "Pressure",
+          "type": "number"
+        },
+        "backlash": {
+          "default": 0.1,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Backlash",
+          "type": "number"
+        },
+        "bore": {
+          "default": 12,
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Bore",
+          "type": "number"
+        },
+        "hub": {
+          "default": 26,
+          "maximum": 400,
+          "minimum": 2,
+          "title": "Hub",
+          "type": "number"
+        },
+        "angle": {
+          "default": 0,
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Angle",
+          "type": "number"
+        },
+        "motor": {
+          "default": 0,
+          "maximum": 30,
+          "minimum": -30,
+          "title": "Motor",
+          "type": "number"
+        },
+        "force": {
+          "default": 0,
+          "maximum": 1000,
+          "minimum": -1000,
+          "title": "Force",
+          "type": "number"
+        },
+        "torque": {
+          "default": 0,
+          "maximum": 100,
+          "minimum": -100,
+          "title": "Torque",
+          "type": "number"
+        },
+        "joint": {
+          "default": "pivot",
+          "enum": [
+            "pivot",
+            "fixed",
+            "slider",
+            "free"
+          ],
+          "title": "Joint",
+          "type": "string"
+        },
+        "review": {
+          "default": "",
+          "maxLength": 256,
+          "title": "Review",
+          "type": "string"
+        },
+        "corrected": {
+          "default": false,
+          "title": "Corrected",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "x",
+        "y"
+      ],
+      "title": "Part",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "default": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "id": {
+      "maxLength": 12000000,
+      "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "default": "Untitled",
+      "maxLength": 100,
+      "title": "Name",
+      "type": "string"
+    },
+    "scale": {
+      "default": 0.004,
+      "maximum": 0.2,
+      "minimum": 1e-05,
+      "title": "Scale",
+      "type": "number"
+    },
+    "gravity": {
+      "default": 9.81,
+      "maximum": 50,
+      "minimum": -50,
+      "title": "Gravity",
+      "type": "number"
+    },
+    "parts": {
+      "items": {
+        "$ref": "#/$defs/Part"
+      },
+      "maxItems": 60,
+      "title": "Parts",
+      "type": "array"
+    },
+    "original": {
+      "items": {
+        "$ref": "#/$defs/Part"
+      },
+      "maxItems": 60,
+      "title": "Original",
+      "type": "array"
+    },
+    "image": {
+      "default": "",
+      "maxLength": 12000000,
+      "title": "Image",
+      "type": "string"
+    },
+    "preview": {
+      "default": "",
+      "maxLength": 12000000,
+      "title": "Preview",
+      "type": "string"
+    },
+    "transform": {
+      "items": {
+        "items": {
+          "type": "number"
+        },
+        "type": "array"
+      },
+      "maxItems": 3,
+      "title": "Transform",
+      "type": "array"
+    },
+    "strokes": {
+      "items": {
+        "items": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        "type": "array"
+      },
+      "maxItems": 500,
+      "title": "Strokes",
+      "type": "array"
+    },
+    "quality": {
+      "default": "Engineering",
+      "enum": [
+        "Draft",
+        "Engineering",
+        "High detail"
+      ],
+      "title": "Quality",
+      "type": "string"
+    }
+  },
+  "title": "Scene",
+  "type": "object"
+}
