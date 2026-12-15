@@ -2,7 +2,38 @@
 
 Windows with Node 24.8, Python 3.13.7, local CPU processing and headless Edge. Tests exercised the working tree and live development servers. The Python virtual environment uses installed system packages plus project-specific geometry and CAD packages. The production frontend compiled with strict TypeScript and Vite. Large JavaScript chunks remain, especially Three.js and the viewer.
 
-## Automated checks
+## Studio upgrade, 15 December 2026
+
+Run from the repository root with the local servers active for Playwright.
+
+```powershell
+.venv/Scripts/python -m pytest backend/tests -q
+npm.cmd --prefix frontend test
+npm.cmd --prefix frontend run e2e -- --workers=1
+npm.cmd --prefix frontend run build
+```
+
+| Check | Result and evidence |
+| --- | --- |
+| Backend | 19 passed. Added snapshot and asset persistence, missing-provider behavior and STEP round trips for bolt, nut, socket screw and threaded rod. OpenCascade reopened each nominal solid. |
+| TypeScript | 13 passed. Added helical mesh and phase checks, furniture placement, product proportions, asset transfer, vehicle geometry, command validation, migration and bounds checks across the component catalog. |
+| Browser | 5 passed in 1.5 minutes in headless Edge with one worker. The suite covers three studio workflows and both original mechanical workflows. An earlier run exceeded the nine-second canvas wait during a concurrent build. The final run allowed 30 seconds for canvas startup and ran separately from the build. |
+| Production | Strict TypeScript and Vite built successfully. Vite warned about bundle size, mixed GLTFLoader imports and ignored dependency directives. |
+
+### Acceptance exercises
+
+- The threaded assembly tests check indexed boundaries, pitch matching and radial separation at sampled heights. The browser changed the bolt from 50 to 70 mm and downloaded STL. STEP omits modeled thread detail.
+- Bedroom tests cover four arrangements, fixed placements, separated footprints, doorway reservations and lamp supports. Browser checks exercise manual bed movement, undo, locking, replanning and individual wall colors.
+- The browser uploaded two table drawings at a known 1400 mm width. They produced heights of approximately 476 and 753 mm. After editing width to 1100 mm, the table transferred into the room at 1.1 m with walnut finish. GLB was downloaded and loaded back into the workspace. The lamp transfer also checked yaw, size and finish.
+- Vehicle tests change wheelbase, wheel dimensions, roof and paint. The browser checked the editor and another camera angle. Appearance from every possible angle has not been evaluated.
+- The chair command was previewed, applied, undone and redone with the local parser. A saved bedroom reopened after reload. A new wall was drawn in Plan and undone. These tests do not exercise live hosted inference.
+- Reviewed [landing](home-1100.png), [mobile landing](home-390.png), [studio index](studios.png), [mobile index](studios-mobile.png), [mobile editor](studio-mobile.png), [fastener](studio-Mechanical.png), [room](studio-Interior.png), [vehicle](studio-Automotive.png), [building](studio-Architecture.png), [product](studio-Product.png), [freeform](studio-Freeform.png), [materials](material-editor.png) and [Draft](draft.png) screenshots. No reference video accompanied the supplied text. Mobile checks used a resized browser viewport.
+
+### Unverified and limited behavior
+
+No TripoSR checkpoint, CUDA-enabled PyTorch runtime or external credentials were used. The optional model paths were checked for missing configuration only. The [studio guide](studios.md) covers the hardware assessment, data sent to workers, file limits and unsupported formats. The editor provides procedural concepts and approximate sketch-derived geometry. General photo reconstruction, photorealistic path tracing, arbitrary CAD feature recognition, full building constraints, physical vehicle simulation and manufacturing verification remain outside the tested functionality.
+
+## Original mechanical release measurements
 
 | Suite | Result | Coverage |
 | --- | --- | --- |

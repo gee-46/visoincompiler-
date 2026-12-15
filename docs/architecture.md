@@ -1,6 +1,49 @@
 # Architecture and engineering limits
 
-## Data flow
+## Shared 3D editor
+
+The [pre-upgrade audit](upgrade-audit.md) records the original services. The browser keeps two independent editing paths. The hash routes #studios and #projects open the catalog, #create/Studio opens setup and #design/id restores a saved design. The original #workspace route continues to load the planar application. Both use the same API process.
+
+| Layer | Ownership |
+| --- | --- |
+| [Design graph](../frontend/src/studio/design.ts) | Zod validation, stable IDs, display units, materials, asset copies, fastener mate updates and legacy import |
+| [Editor](../frontend/src/studio/Editor.tsx) | Selection, history, commit boundaries, revision loading, import and provider orchestration |
+| [Draft](../frontend/src/studio/draft.ts) | Command parsing, strict batch validation and transactional scene previews |
+| [Planner](../frontend/src/studio/planner.ts) | Templates, footprint tests, goal-dependent candidate ordering, fixed objects and support placement |
+| [Geometry](../frontend/src/studio/geometry.ts) | Three.js mesh construction and material regions. Special builders handle vehicles and helical fasteners. |
+| [Viewport](../frontend/src/studio/Viewport.tsx) | Cameras, lights, interaction and display transforms. File conversion lives in [io.ts](../frontend/src/studio/io.ts). |
+| [Studio API](../backend/app/studio.py) | Pydantic document checks, separate SQLite tables, optional providers and hardware reporting |
+| [Solid export](../backend/app/solids.py) | OpenCascade solid geometry for selected parts |
+
+### Documents and revisions
+
+[Version 2](../shared/design.schema.json) uses metres, Y up and X/Z floor coordinates. Pose angles are in degrees. Display units convert at the UI boundary. A node carries a local size, pose, parameters, finish, optional region colors, optional profile or embedded mesh and relationship IDs. A project can hold up to 200 nodes. Project references and retained v1 JSON can contain source images. Legacy migration preserves the original payload and creates approximate geometry for display. Planar constraints still execute only in the original workspace.
+
+The client validates edits before replacing the current document. Draft performs operations on a clone. The preview becomes one undo step on acceptance. Server validation checks shape, IDs and references. The client adds domain-specific sizing and mating checks. The designs table stores complete snapshots by ID and revision. A SQLite immediate transaction serializes revision allocation. Independent tabs can save divergent snapshots. There is no merge or collaboration protocol. Personal assets have a separate table. Favorites are browser-local.
+
+### Studio API
+
+All endpoints below use the /api/studio prefix. Keep the service on loopback.
+
+| Method and path | Result |
+| --- | --- |
+| POST /projects | Append a validated design and return its ID and revision |
+| GET /projects | Latest revision summaries |
+| GET /projects/{id}?rev=N | One snapshot, defaulting to latest |
+| DELETE /projects/{id} | Remove all revisions of one design |
+| GET or POST /assets | List or store reusable nodes |
+| DELETE /assets/{id} | Remove a saved asset |
+| GET /hardware | CPU, GPU report, optional runtime and provider indicators |
+| POST /step | Binary nominal STEP for a supported node |
+| POST /draft or /mesh | Configured provider bridge. See [payloads and privacy](studios.md#optional-models). |
+
+### Geometry and planning boundaries
+
+Helical profiles sample a common axial pitch grid. Fastener validation projects the nut offset along the rotated bolt axis and updates thread phase. Mesh closure and radial clearance are sampled in tests. STEP follows a separate nominal solid path. Neither path certifies a tolerance class.
+
+The planner considers furniture footprints, wall limits, doorway clearance and existing fixed objects. It tries candidates in a goal-dependent order. Rugs and supported lamps have separate placement logic. Failure to find a candidate does not prove infeasibility. Goal names describe placement heuristics. They do not quantify illumination, egress or accessibility. Manual editing can create collisions. Rooms with irregular outlines, multiple rooms and arbitrary imported geometry need visual review. Camera cuts, exploded views and display lighting are presentation aids.
+
+## Planar data flow
 
 The Vite application uses React, strict TypeScript, Tailwind, local font packages, SVG and Zustand. `scene.ts` defines constructors for structured tools and examples. `Drawing.tsx` uses SVG pointer capture, inverse screen transforms and a calibrated view box. `store.ts` handles project edits, browser recovery and output. `Workspace.tsx` consumes the server event stream. `shared/scene.schema.json` is the schema generated from the Pydantic model.
 

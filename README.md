@@ -1,14 +1,35 @@
 # VisionCompiler
 
-**Draw it. Scan it. Bring it to life.**
+**Anything you imagine. Everything you can build.**
 
-A local mechanical drafting studio. Draw a planar linkage, scan a simple diagram, inspect generated parts and run a simulation. The browser talks to a local Python service for computer vision, reconstruction, geometry, project storage and solid exports. There are no hosted inference calls or API keys.
+VisionCompiler is a local design workspace with six 3D studios and a planar mechanism simulator. Start with an editable template, draw a profile, import a model or turn a sketch into a dimensioned object. Save versions locally and reuse individual designs across studios. Core tools work without an account, model weights or API keys.
 
-![Animated engine shown in the desktop layout](docs/home-1440.png)
+![Studio selection](docs/studios.png)
+
+[Studio walkthrough](docs/studios.md) · [Model setup and privacy](docs/studios.md#optional-models) · [Verification report](docs/verification.md) · [Architecture](docs/architecture.md)
 
 [Setup](#run-locally) · [First mechanism](#first-mechanism) · [Example library](#example-library) · [Architecture](#how-it-works) · [API](#local-api) · [Exports](#output) · [Tests](#verification) · [Troubleshooting](#troubleshooting)
 
 ## What you can build
+
+Choose **Start creating**, select a studio and use **Create project** to open its default template. Select an object to change its dimensions or material. Save before leaving the editor.
+
+| Studio | First exercise |
+| --- | --- |
+| [Mechanical](docs/studio-Mechanical.png) | Edit a bolt's pitch and length. Select its matching nut to inspect the concentric mate. |
+| [Automotive](docs/studio-Automotive.png) | Adjust wheelbase, wheels and roof, inspect from the side and compare paint finishes. |
+| [Interior](docs/studio-Interior.png) | Compare arrangements for a furnished bedroom. Move furniture in Plan and lock the pieces you want to keep. |
+| [Architecture](docs/studio-Architecture.png) | Change room dimensions and opening sizes. Drag a wall in Plan and inspect it in 3D. |
+| [Product](docs/studio-Product.png) | Build a table from a drawing, finish it in walnut and save it to Assets. |
+| [Freeform](docs/studio-Freeform.png) | Extrude a silhouette or import a mesh. Optional model providers are configured separately. |
+
+| Interior layout | Material editing |
+| --- | --- |
+| ![Bedroom in dollhouse view](docs/studio-Interior.png) | ![Vehicle material controls](docs/material-editor.png) |
+
+Draft can preview a supported instruction such as “Make this chair dark green and place it next to the desk.” The default parser uses local rules. Optional model endpoints require explicit configuration. See the [studio guide](docs/studios.md) for the exact import, export, storage and inference boundaries.
+
+## Mechanical playground
 
 Start with a paper sketch, freehand strokes or structured parts. Correct the detected joints, choose a scale and inspect the assembly in 3D. Run the mechanism to see how a change in length, mass, gravity or spring stiffness affects its motion.
 
@@ -22,7 +43,7 @@ Start with a paper sketch, freehand strokes or structured parts. Correct the det
 
 ## Run locally
 
-Clone the repository using its exact GitHub name.
+Extract the source archive and open the folder containing this README, or clone the repository with Git.
 
 ```sh
 git clone https://github.com/gee-46/visoincompiler-.git
@@ -88,6 +109,8 @@ For Docker, run `docker compose up --build` from the project root. Open [the bro
 Keep the API on loopback. There are no user accounts or access controls. Images can be embedded in saved projects and exported JSON. Review those files before sharing. Back up the database with the service stopped.
 
 ## First mechanism
+
+Open **Mechanical playground** from the studio index or go directly to [the planar workspace](http://localhost:5173/#workspace). The sections below describe this original compiler and solver.
 
 1. Choose **Start drawing**. Select the anchor tool and click near the upper center. Select the line tool and drag from the anchor to a point below and to one side. Choose the circle and drag outward from that endpoint.
 2. Choose **Compile drawing**. Inspect the rods, bushings, pins and mass. Orbit by dragging, pan with the right mouse button and scroll to zoom. Switch rendering modes in the viewer. Use **Fit** to reset.
@@ -238,7 +261,7 @@ Keep both servers running for integration and browser tests. The Playwright conf
 ```powershell
 .venv/Scripts/python -m pytest backend/tests -q
 npm.cmd --prefix frontend test
-npm.cmd --prefix frontend run e2e
+npm.cmd --prefix frontend run e2e -- --workers=1
 npm.cmd --prefix frontend run build
 ```
 
@@ -271,7 +294,17 @@ The generator writes paired JPGs, PNG semantic masks and JSON metadata under `da
 
 ## Results and limitations
 
-The local verification run passed **12 backend tests, 6 TypeScript integration tests and 2 Playwright workflows**. The one-metre pendulum measured 2.00417 s and the undamped 1 kg, 100 N/m oscillator measured 0.625 s. The [verification report](docs/verification.md) includes joint drift, browser throughput, segmentation scores and test conditions.
+**37 tests passed** in the local studio upgrade run on 15 December 2026. The production build also succeeded.
+
+| Suite | Passed | Selected checks |
+| --- | ---: | --- |
+| Python | 19 | Project revisions, personal assets, computer vision and STEP round trips |
+| TypeScript | 13 | Thread clearance, room layouts, vehicle geometry, scene edits and planar simulation |
+| Playwright in Edge | 5 | All six studios, sketch import, material editing, cross-studio transfers and the original simulator |
+
+The [verification report](docs/verification.md) includes the test environment, coverage limits and original mechanical benchmarks. The one-metre pendulum measured 2.00417 s and the undamped 1 kg, 100 N/m oscillator measured 0.625 s.
+
+Live neural inference was untested because the required weights and credentials were unavailable. Studio STEP exports use nominal solids with smooth thread surfaces. Choose a mesh export for modeled helical threads.
 
 The [architecture notes](docs/architecture.md) cover assumptions about depth, joint alignment, contacts, mesh intersections and solver limits. The optional segmentation model produced false positives in the small synthetic experiment. Camera hardware, GPU training and container deployment were not verified. For development conventions and schema maintenance, see [AGENTS.md](AGENTS.md).
 

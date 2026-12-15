@@ -1,0 +1,7 @@
+# Upgrade audit • da00df7
+
+The pre-change checkout matched origin/main. It contained 53 tracked files. React and Vite route hash changes through main.tsx. Home, the SVG engine, drawing, property editor, Zustand history and Three viewer use one planar scene. Pydantic owns the v1 schema. FastAPI stores documents in SQLite, streams compilation events and calls OpenCV, SciPy, Shapely, Trimesh and optional OpenCascade. Planck and the ideal gear and pulley calculations run in the browser. The synthetic generator and segmentation experiment are independent of standard recognition.
+
+Baseline rerun on this workstation passed 12 pytest, 6 TypeScript and 2 Playwright tests. The NVIDIA driver reports a 6144 MiB RTX 3050 Laptop. The installed PyTorch runtime has no CUDA backend. The existing segmentation experiment does not generate 3D meshes. No ready image-to-3D checkpoint was found. The supplied attachment was text only.
+
+Keep the existing compiler, exports, solver, eleven examples, project table and schema available. A planar graph has no general 3D transform or material slots. Introduce version 2 in parallel, using metres, Y up, local geometry and stable IDs. Store revisions separately. Import legacy projects without overwriting their source. Reuse the existing fonts, brand, illustration engine, API process, WebGL stack and test harness. Validate scene changes before committing previews.

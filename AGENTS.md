@@ -16,6 +16,10 @@ Keep the warm ivory, espresso and vermilion palette, locally hosted type, fine m
 
 Follow README for startup. Run `.venv/Scripts/python -m pytest backend/tests -q` and, with both servers live, `npm.cmd --prefix frontend test`, `npm.cmd --prefix frontend run e2e` and `npm.cmd --prefix frontend run build`. Inspect the screenshots under `docs`. Format Python with Black and TypeScript with Prettier. Use deterministic seed ranges for ML tests and evaluate on held-out seeds.
 
-## Progress
+## Studio editor
+
+Preserve the v1 graph and simulator. For studio documents keep backend/app/studio.py, shared/design.schema.json and frontend/src/studio/design.ts in sync. Use metres and Y up. Test changes against both editors. Leave model endpoints unset by default and never put credentials in frontend configuration. Read docs/studios.md before enabling optional providers.
+
+## Mechanical release
 
 The first local release implements drawing, geometric scanning, compilation jobs, parametric meshes, partial STEP support, planar motion, examples, analytics, persistence, downloads and optional ML scripts. See `docs/verification.md` for measured results and `docs/architecture.md` for open issues. Next priorities are recognition on real photos, full assembly interference checks, stronger constraint diagnostics, and broader CAD profile support.
