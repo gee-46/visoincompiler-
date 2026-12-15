@@ -11,6 +11,7 @@ test("design and workflow", async ({ page: p }) => {
   await p.goto("/");
   await p.waitForSelector("h1");
   await p.evaluate(() => document.fonts.ready);
+  await p.waitForTimeout(700);
   for (const [width, height] of [
     [1440, 960],
     [1100, 768],

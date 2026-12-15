@@ -13,7 +13,7 @@ import {
   Play,
   Pause,
 } from "lucide-react";
-import { Engine } from "./Engine";
+import { Evolution, Collection } from "./studio/Plates";
 import { api, example, examples, type Result } from "./scene";
 import { Diagram } from "./Drawing";
 const Viewer = lazy(() =>
@@ -148,13 +148,14 @@ export default function Home() {
       <header>
         <Brand />
         <nav className={menu ? "open" : ""} onClick={() => toggle(false)}>
-          <a href="#playground">Playground</a>
-          <a href="#examples">Examples</a>
+          <a href="#studios">Studios</a>
+          <a href="#explore">Explore</a>
           <a href="#how">How it works</a>
-          <a href="#docs">Documentation</a>
+          <a href="#docs">Learn</a>
+          <a href="#projects">My projects</a>
         </nav>
-        <a className="btn red" href="#workspace">
-          Open workspace <ArrowUpRight />
+        <a className="btn red" href="#studios">
+          Open studio <ArrowUpRight />
         </a>
         <button
           className="menu"
@@ -167,35 +168,47 @@ export default function Home() {
       <main className="hero">
         <div>
           <small>
-            <span className="rule" /> Mechanical simulation studio
+            <span className="rule" /> Anything you imagine. Everything you can
+            build.
           </small>
           <h1>
-            Give your
+            If you can sketch it,
             <br />
-            drawings <em>motion.</em>
+            you can <em>shape it.</em>
           </h1>
           <p>
-            Turn hand-drawn mechanisms into working 3D simulations. Explore
-            motion, experiment with forces, and understand how things move.
+            From the smallest mechanical part to the spaces we live in. Turn
+            your ideas into editable three-dimensional designs with an
+            intelligent creative workspace.
           </p>
           <div className="actions">
-            <a className="btn red" href="#workspace/new">
+            <a className="btn red" href="#studios">
               <PencilLine />
-              Start drawing
+              Start creating
             </a>
-            <a className="btn" href="#examples">
-              Explore examples <ArrowRight />
+            <a className="btn" href="#explore">
+              Explore designs <ArrowRight />
             </a>
           </div>
           <div className="benefits">
             <MonitorCheck />
-            Runs in your browser <i />
+            Local workspace <i />
             <PackageOpen />
-            No installation required
+            No subscription required
           </div>
         </div>
-        <Engine />
+        <Evolution />
       </main>
+      <section id="explore">
+        <small>Design collection / 01 — 06</small>
+        <h2>Six studios. One workbench.</h2>
+        <Collection />
+      </section>
+      <nav className="legacyLinks">
+        <a href="#playground">Playground</a>
+        <a href="#workspace/new">Start drawing</a>
+        <a href="#examples">Mechanical examples ↘</a>
+      </nav>
       <Demo />
       <section id="how">
         <small>02 &nbsp; / &nbsp; How it works</small>
@@ -281,8 +294,8 @@ export default function Home() {
           <a href="#workspace">Workspace</a>
         </nav>
         <small>
-          VisionCompiler &nbsp; / &nbsp; Draw it. Scan it. Bring it to life.
-          &nbsp; • &nbsp; Vol. 01
+          VisionCompiler &nbsp; / &nbsp; Anything you imagine. Everything you
+          can build. &nbsp; • &nbsp; Vol. 01
         </small>
       </footer>
     </div>
