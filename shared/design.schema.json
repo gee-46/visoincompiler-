@@ -1,0 +1,408 @@
+{
+  "$defs": {
+    "Node": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 12000000,
+          "pattern": "^[\\w-]{1,80}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "maxLength": 60,
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 100,
+          "title": "Name",
+          "type": "string"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "title": "Z",
+          "type": "number"
+        },
+        "rotation": {
+          "title": "Rotation",
+          "type": "number"
+        },
+        "tilt": {
+          "title": "Tilt",
+          "type": "number"
+        },
+        "roll": {
+          "title": "Roll",
+          "type": "number"
+        },
+        "w": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "title": "W",
+          "type": "number"
+        },
+        "h": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "title": "H",
+          "type": "number"
+        },
+        "d": {
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "title": "D",
+          "type": "number"
+        },
+        "material": {
+          "maxLength": 12000000,
+          "title": "Material",
+          "type": "string"
+        },
+        "color": {
+          "maxLength": 12000000,
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "title": "Color",
+          "type": "string"
+        },
+        "rough": {
+          "title": "Rough",
+          "type": "number"
+        },
+        "metal": {
+          "title": "Metal",
+          "type": "number"
+        },
+        "opacity": {
+          "title": "Opacity",
+          "type": "number"
+        },
+        "coat": {
+          "title": "Coat",
+          "type": "number"
+        },
+        "glow": {
+          "title": "Glow",
+          "type": "number"
+        },
+        "texture": {
+          "title": "Texture",
+          "type": "number"
+        },
+        "params": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "propertyNames": {
+            "maxLength": 12000000
+          },
+          "title": "Params",
+          "type": "object"
+        },
+        "slots": {
+          "additionalProperties": {
+            "maxLength": 12000000,
+            "type": "string"
+          },
+          "propertyNames": {
+            "maxLength": 12000000
+          },
+          "title": "Slots",
+          "type": "object"
+        },
+        "path": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "maxItems": 1024,
+          "title": "Path",
+          "type": "array"
+        },
+        "mesh": {
+          "anyOf": [
+            {
+              "maxLength": 12000000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mesh"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "maxLength": 12000000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group"
+        },
+        "support": {
+          "anyOf": [
+            {
+              "maxLength": 12000000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Support"
+        },
+        "mate": {
+          "anyOf": [
+            {
+              "maxLength": 12000000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mate"
+        },
+        "linked": {
+          "anyOf": [
+            {
+              "maxLength": 12000000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Linked"
+        },
+        "locked": {
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "hidden": {
+          "title": "Hidden",
+          "type": "boolean"
+        },
+        "mirror": {
+          "title": "Mirror",
+          "type": "boolean"
+        },
+        "note": {
+          "maxLength": 12000000,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "name",
+        "x",
+        "y",
+        "z",
+        "rotation",
+        "tilt",
+        "roll",
+        "w",
+        "h",
+        "d",
+        "material",
+        "color",
+        "rough",
+        "metal",
+        "opacity",
+        "coat",
+        "glow",
+        "texture",
+        "params",
+        "slots",
+        "path",
+        "locked",
+        "hidden",
+        "mirror",
+        "note"
+      ],
+      "title": "Node",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 2,
+      "title": "Version",
+      "type": "integer"
+    },
+    "id": {
+      "maxLength": 12000000,
+      "pattern": "^[\\w-]{1,80}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "studio": {
+      "enum": [
+        "Mechanical",
+        "Automotive",
+        "Interior",
+        "Architecture",
+        "Product",
+        "Freeform"
+      ],
+      "title": "Studio",
+      "type": "string"
+    },
+    "unit": {
+      "enum": [
+        "mm",
+        "cm",
+        "m",
+        "ft",
+        "in"
+      ],
+      "title": "Unit",
+      "type": "string"
+    },
+    "objects": {
+      "items": {
+        "$ref": "#/$defs/Node"
+      },
+      "maxItems": 200,
+      "title": "Objects",
+      "type": "array"
+    },
+    "intent": {
+      "enum": [
+        "Concept",
+        "Dimensioned"
+      ],
+      "title": "Intent",
+      "type": "string"
+    },
+    "quality": {
+      "enum": [
+        "Draft",
+        "Standard",
+        "Fine"
+      ],
+      "title": "Quality",
+      "type": "string"
+    },
+    "environment": {
+      "maxLength": 12000000,
+      "title": "Environment",
+      "type": "string"
+    },
+    "grid": {
+      "exclusiveMinimum": 0,
+      "title": "Grid",
+      "type": "number"
+    },
+    "history": {
+      "items": {
+        "maxLength": 12000000,
+        "type": "string"
+      },
+      "maxItems": 100,
+      "title": "History",
+      "type": "array"
+    },
+    "bookmarks": {
+      "items": {
+        "additionalProperties": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        "propertyNames": {
+          "maxLength": 12000000
+        },
+        "type": "object"
+      },
+      "title": "Bookmarks",
+      "type": "array"
+    },
+    "references": {
+      "additionalProperties": {
+        "maxLength": 12000000,
+        "type": "string"
+      },
+      "propertyNames": {
+        "maxLength": 12000000
+      },
+      "title": "References",
+      "type": "object"
+    },
+    "legacy": {
+      "anyOf": [
+        {
+          "maxLength": 12000000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Legacy"
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "name",
+    "studio",
+    "unit",
+    "objects",
+    "intent",
+    "quality",
+    "environment",
+    "grid",
+    "history",
+    "bookmarks",
+    "references"
+  ],
+  "title": "Design",
+  "type": "object"
+}

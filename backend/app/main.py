@@ -6,7 +6,7 @@ from fastapi import FastAPI, HTTPException, Response, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.encoders import jsonable_encoder
 from typing import Literal
-from . import vision, geometry
+from . import vision, geometry, studio
 from .schema import Scene, Part, Model, graph
 
 
@@ -34,6 +34,7 @@ class Generated(Constraints):
 
 
 app = FastAPI(title="VisionCompiler")
+app.include_router(studio.router)
 db = os.getenv("VISION_DB", "vision.db")
 with closing(sqlite3.connect(db)) as c:
     c.execute(
